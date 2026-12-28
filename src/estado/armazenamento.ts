@@ -8,8 +8,8 @@ export interface Banco {
   perfis: Record<string, EstadoPerfil>
 }
 
-export const CHAVE = 'trilha-12153'
-const CHAVE_COPIA = 'trilha-12153:copia'
+export const CHAVE = 'curso-info:progresso'
+const CHAVE_COPIA = 'curso-info:progresso:copia'
 
 export const novoId = () => Math.random().toString(36).slice(2, 10)
 

@@ -1,15 +1,16 @@
 plugins { id 'com.android.application' }
 
-// A chave de assinatura fica fora do repositório, que é público. Veja android/README.md.
+// A chave privada fica fora deste repositório. Nunca a versione.
 def assinatura = new Properties()
-def arquivoAssinatura = file(System.getenv('LEIS_ASSINATURA') ?: "${System.getProperty('user.home')}/.android/leis-assinatura.properties")
+def caminhoAssinatura = System.getenv('CURSO_INFO_ASSINATURA') ?: "${System.getProperty('user.home')}/.android/curso-info-assinatura.properties"
+def arquivoAssinatura = file(caminhoAssinatura)
 if (arquivoAssinatura.exists()) arquivoAssinatura.withInputStream { assinatura.load(it) }
 
 android {
-    namespace 'io.github.hamadsales.leis'
+    namespace 'io.github.hamadsales.cursoinfo'
     compileSdk 36
     defaultConfig {
-        applicationId 'io.github.hamadsales.leis'
+        applicationId 'io.github.hamadsales.cursoinfo'
         minSdk 24
         targetSdk 36
         versionCode 1
@@ -31,11 +32,10 @@ android {
             if (assinatura) signingConfig signingConfigs.publicacao
         }
     }
-    // Não grava no APK a lista de dependências cifrada para a Play Store.
     dependenciesInfo { includeInApk false; includeInBundle false }
 }
 
-// Os ícones são os mesmos do site: vêm de public/icones na hora de compilar.
+// Os ícones vêm da pasta public/icones.
 def icones = layout.buildDirectory.dir('generated/icones')
 tasks.register('copiarIcones', Copy) {
     from('../../public/icones') { include 'icone-192.png'; into 'mipmap-xxxhdpi'; rename { 'icone.png' } }

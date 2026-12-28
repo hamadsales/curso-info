@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Trilha dos Juizados — Juizados e normas do TJSP</title>
-    <meta name="description" content="Estude as Leis nº 12.153/2009 e nº 9.099/1995, a Lei Complementar paulista nº 1.111/2010 e as Resoluções TJSP nº 963/2025 (eproc) e nº 850/2021 (teletrabalho), artigo por artigo, com lacunas, questões e revisão espaçada." />
+    <title>Curso Info</title>
+    <meta name="description" content="Curso Info: aplicativo independente de aprendizagem por trilhas, exercícios e revisão." />
     <meta name="theme-color" content="#1d222d" />
     <meta name="google" content="notranslate" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Trilha Juizados" />
+    <meta name="apple-mobile-web-app-title" content="Curso Info" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icones/icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icones/apple-180.png" />
@@ -17,6 +17,35 @@
   <body>
     <div id="raiz"></div>
     <noscript>Este aplicativo precisa de JavaScript ativado.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <script>
+(() => {
+  const raiz = () => document.getElementById('raiz');
+  const mostrarFalha = (titulo, detalhe) => {
+    const el = raiz();
+    if (!el || el.dataset.falha === '1' || el.childElementCount > 0) return;
+    el.dataset.falha = '1';
+    const painel = document.createElement('main');
+    painel.style.cssText = 'max-width:640px;margin:12vh auto;padding:28px;font:16px/1.5 system-ui,sans-serif;color:#1d2635;background:#fff;border:1px solid #d7dce4;border-radius:16px;box-shadow:0 8px 36px #16223818';
+    const h = document.createElement('h1'); h.textContent = titulo;
+    const p = document.createElement('p'); p.textContent = detalhe || 'O navegador não conseguiu iniciar os arquivos do aplicativo.';
+    const btn = document.createElement('button'); btn.textContent = 'Tentar novamente';
+    btn.style.cssText = 'padding:12px 18px;border:0;border-radius:10px;background:#263b64;color:white;font-weight:600;cursor:pointer';
+    btn.addEventListener('click', () => location.reload());
+    painel.append(h,p,btn); el.replaceChildren(painel);
+  };
+  window.addEventListener('error', (e) => {
+    if (e.message || e.target instanceof HTMLScriptElement) mostrarFalha('Não foi possível iniciar o Curso Info', e.message || 'Um arquivo JavaScript não foi carregado.');
+  }, true);
+  window.addEventListener('unhandledrejection', (e) => {
+    const motivo = e.reason instanceof Error ? e.reason.message : String(e.reason || '');
+    mostrarFalha('O Curso Info encontrou um erro ao iniciar', motivo);
+  });
+  window.setTimeout(() => {
+    const el = raiz();
+    if (el && el.childElementCount === 0) mostrarFalha('O Curso Info não terminou de carregar', 'A interface não foi montada. Atualize a página. Se o problema continuar, envie uma captura desta mensagem.');
+  }, 12000);
+})();
+</script>
+<script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

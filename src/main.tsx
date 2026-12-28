@@ -7,6 +7,7 @@ import './estilos/paginas.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { ErroAplicativo } from './componentes/ErroAplicativo'
 import { emoldurar } from './moldura'
 import { iniciarSincronizacao } from './estado/sincronizacao'
 import { registrarServiceWorker } from './pwa'
@@ -14,5 +15,5 @@ import { registrarServiceWorker } from './pwa'
 registrarServiceWorker()
 if (!emoldurar()) {
   iniciarSincronizacao()
-  createRoot(document.getElementById('raiz')!).render(<StrictMode><App /></StrictMode>)
+  createRoot(document.getElementById('raiz')!).render(<StrictMode><ErroAplicativo><App /></ErroAplicativo></StrictMode>)
 }

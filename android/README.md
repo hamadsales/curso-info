@@ -1,23 +1,34 @@
-# Aplicativo para Android
+# Aplicativo Android — Curso Info
 
-É uma Trusted Web Activity: abre https://hamadsales.github.io/leis/ em tela cheia, pelo navegador padrão do aparelho. O conteúdo e as telas vêm do site, então **mudanças no app não exigem um APK novo**. Só gere outro para mudar nome, ícone, cores de abertura ou o endereço.
+O Curso Info é um aplicativo independente. A Trusted Web Activity abre:
 
-## Gerar outro
+`https://hamadsales.github.io/curso-info/`
 
-Precisa do Android SDK 36 e do Java 17.
+Identidade Android exclusiva: `io.github.hamadsales.cursoinfo`. Não reutilize o pacote, a chave privada, o APK ou os vínculos digitais do aplicativo das leis.
 
-1. Suba `versionCode` e `versionName` em `app/build.gradle`.
-2. Rode, dentro de `android/`:
+## Compilar uma versão assinada
 
-   ```bash
-   sh gradlew assembleRelease
+Requisitos: Android SDK 36, Java 17 e a chave privada entregue separadamente ao proprietário do projeto.
+
+1. Guarde `curso-info-assinatura.jks` fora deste repositório, de preferência em `~/.android/`.
+2. Crie `~/.android/curso-info-assinatura.properties` com estas propriedades:
+
+   ```properties
+   arquivo=/caminho/absoluto/para/curso-info-assinatura.jks
+   senha=COLE_A_SENHA_GUARDADA_SEPARADAMENTE
+   apelido=curso-info
    ```
 
-3. Copie `app/build/outputs/apk/release/app-release.apk` para `public/baixar/trilha-juizados.apk`.
-4. Atualize versão e tamanho em `src/data/apk.ts`. O `npm test` confere.
+3. Se usar outro caminho para o arquivo de propriedades, defina `CURSO_INFO_ASSINATURA`.
+4. Dentro de `android/`, rode `sh gradlew assembleRelease`.
+5. O APK gerado será específico do Curso Info. Antes de publicá-lo, atualize `src/data/apk.ts`, coloque o arquivo em `public/baixar/curso-info.apk` e altere `disponivel` para `true`.
 
-## Chave de assinatura
+**Nunca envie a chave, a senha ou o arquivo de propriedades preenchido ao GitHub.** O `.gitignore` exclui arquivos de chave e propriedades de assinatura.
 
-Fica fora deste repositório, que é público: `~/.android/leis-assinatura.keystore` e `~/.android/leis-assinatura.properties` no computador em que o APK foi gerado. A variável `LEIS_ASSINATURA` aponta para outro lugar. Guarde uma cópia dos dois arquivos. Sem eles, um APK novo não instala por cima do atual: é preciso desinstalar antes.
+## Trusted Web Activity
 
-O site confirma que o app é dele em https://hamadsales.github.io/.well-known/assetlinks.json, que fica no repositório `hamadsales/hamadsales.github.io`. Se a chave mudar, troque a impressão digital ali; sem ela, o app abre com a barra do navegador.
+O vínculo digital é publicado em:
+
+`https://hamadsales.github.io/.well-known/assetlinks.json`
+
+O arquivo mantém a associação antiga e acrescenta a identidade do Curso Info. Se a chave de assinatura for substituída, a impressão digital SHA-256 também precisará ser atualizada nesse arquivo.

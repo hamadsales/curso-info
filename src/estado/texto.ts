@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 /** Tamanho do texto neste aparelho. Não vai para o GitHub: cada tela pede o seu. */
-const CHAVE = 'trilha-12153:texto'
+const CHAVE = 'curso-info:tamanho-texto'
 export const TAMANHOS = [{ valor: 1, nome: 'Normal' }, { valor: 1.12, nome: 'Grande' }, { valor: 1.25, nome: 'Maior' }, { valor: 1.4, nome: 'Máximo' }]
 
 const ler = () => { try { return TAMANHOS.findIndex((t) => String(t.valor) === localStorage.getItem(CHAVE)) } catch { return 0 } }

@@ -1,7 +1,7 @@
 {
-  "name": "Trilha dos Juizados — Juizados e normas do TJSP",
-  "short_name": "Trilha Juizados",
-  "description": "Estude as Leis nº 12.153/2009 e nº 9.099/1995, a Lei Complementar paulista nº 1.111/2010 e as Resoluções TJSP nº 963/2025 (eproc) e nº 850/2021 (teletrabalho), artigo por artigo, com lacunas, questões e revisão espaçada.",
+  "name": "Curso Info",
+  "short_name": "Curso Info",
+  "description": "Aplicativo independente de estudos por trilhas, exercícios e revisão.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",

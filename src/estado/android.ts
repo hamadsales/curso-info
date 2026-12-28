@@ -4,11 +4,11 @@ import { naMoldura } from '../moldura'
 const guardar = (onde: () => Storage, chave: string) => { try { onde().setItem(chave, '1') } catch { /* sem gravação, vale até fechar */ } }
 const tem = (onde: () => Storage, chave: string) => { try { return onde().getItem(chave) === '1' } catch { return false } }
 
-const DENTRO = 'trilha-12153:apk'
-const DISPENSADO = 'trilha-12153:apk-dispensado'
+const DENTRO = 'curso-info:apk'
+const DISPENSADO = 'curso-info:apk-dispensado'
 
 /** O navegador informa o app de origem só na primeira página aberta; por isso a resposta fica guardada na sessão. */
-if (document.referrer.startsWith('android-app://io.github.hamadsales.leis')) guardar(() => sessionStorage, DENTRO)
+if (document.referrer.startsWith('android-app://io.github.hamadsales.cursoinfo')) guardar(() => sessionStorage, DENTRO)
 export const noApk = tem(() => sessionStorage, DENTRO)
 /** Em "Site para computador", o Chrome do Android se apresenta como Linux. */
 export const ehAndroid = /Android/i.test(navigator.userAgent) || (naMoldura && /Linux/i.test(navigator.userAgent))

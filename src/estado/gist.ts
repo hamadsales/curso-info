@@ -3,8 +3,8 @@ import { lerPerfil } from './armazenamento'
 
 /** Guarda o progresso em um gist secreto da conta do GitHub da própria pessoa. */
 const API = 'https://api.github.com'
-export const ARQUIVO = 'trilha-12153.json'
-export const PAGINA_DO_TOKEN = 'https://github.com/settings/tokens/new?scopes=gist&description=Trilha%2012.153'
+export const ARQUIVO = 'curso-info.json'
+export const PAGINA_DO_TOKEN = 'https://github.com/settings/tokens/new?scopes=gist&description=Curso%20Info'
 
 export type MotivoFalha = 'rede' | 'token' | 'permissao' | 'limite' | 'dados' | 'outro'
 export class FalhaNuvem extends Error {
@@ -68,7 +68,7 @@ export async function ler(token: string, id: string): Promise<Documento | null> 
 const arquivos = (d: Documento) => ({ [ARQUIVO]: { content: JSON.stringify(d) } })
 
 export async function criar(token: string, d: Documento): Promise<string> {
-  const r = await chamar(token, '/gists', 'POST', { public: false, description: 'Progresso do app Trilha 12.153 (não apague: seu progresso fica salvo aqui)', files: arquivos(d) })
+  const r = await chamar(token, '/gists', 'POST', { public: false, description: 'Progresso do app Curso Info (não apague: seu progresso fica salvo aqui)', files: arquivos(d) })
   if (r.status === 404) throw new FalhaNuvem('permissao')
   return ((await r.json()) as Gist).id
 }

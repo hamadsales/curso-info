@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nome">Trilha Juizados</string>
-    <string name="endereco" translatable="false">https://hamadsales.github.io/leis/</string>
-    <string name="arquivos" translatable="false">io.github.hamadsales.leis.arquivos</string>
+    <string name="nome">Curso Info</string>
+    <string name="endereco" translatable="false">https://hamadsales.github.io/curso-info/</string>
+    <string name="arquivos" translatable="false">io.github.hamadsales.cursoinfo.arquivos</string>
     <string name="vinculo" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://hamadsales.github.io\"}}]</string>
     <color name="fundo">#12161E</color>
     <color name="barra">#1A1F2A</color>

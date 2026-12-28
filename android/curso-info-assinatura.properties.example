@@ -1,0 +1,5 @@
+# Copie para ~/.android/curso-info-assinatura.properties e preencha localmente.
+# Nunca versione o arquivo preenchido.
+arquivo=/caminho/absoluto/para/curso-info-assinatura.jks
+senha=COLE_A_SENHA_GUARDADA_SEPARADAMENTE
+apelido=curso-info

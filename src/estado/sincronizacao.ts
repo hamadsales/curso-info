@@ -26,7 +26,7 @@ export interface Situacao {
   falha: MotivoFalha | null
 }
 
-const CHAVE = 'trilha-12153:nuvem'
+const CHAVE = 'curso-info:nuvem'
 /** Grava logo depois de cada mudança, sem passar do limite de gravações por hora do GitHub. */
 const ESPERA = 2_000
 const INTERVALO = 10_000
@@ -98,7 +98,7 @@ export async function sincronizar(): Promise<void> {
   avisar()
   try {
     // Uma aba por vez, para duas abas não disputarem a gravação.
-    await (navigator.locks ? navigator.locks.request('trilha-12153-nuvem', rodada) : rodada())
+    await (navigator.locks ? navigator.locks.request('curso-info-nuvem', rodada) : rodada())
     falha = null
   } catch (e) {
     falha = e instanceof FalhaNuvem ? e.motivo : 'outro'

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { TRILHAS, trilhaPorId, type Trilha } from '../data/trilhas'
 
 /** Trilha aberta neste aparelho. É só navegação: o progresso de todas fica no perfil. */
-const CHAVE = 'trilha-12153:aberta'
+const CHAVE = 'curso-info:trilha-aberta'
 const ler = () => { try { return localStorage.getItem(CHAVE) } catch { return null } }
 
 let aberta: Trilha = trilhaPorId(ler()) ?? TRILHAS[0]

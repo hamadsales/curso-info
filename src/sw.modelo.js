@@ -1,6 +1,6 @@
 // Modelo do service worker. vite.config.ts preenche a versão e a lista de arquivos.
 // As cópias são divididas com os outros sites da mesma conta no GitHub Pages: só mexa nas que têm este prefixo.
-const PREFIXO = 'leis-'
+const PREFIXO = 'curso-info-'
 const CACHE = PREFIXO + '__VERSAO__'
 const ARQUIVOS = __ARQUIVOS__
 /** Quanto esperar pela rede antes de abrir a cópia guardada, em milissegundos. */

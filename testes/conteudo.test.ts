@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { APK } from '../src/data/apk'
 import { codigoDoArtigo, lerArtigo, ordinal } from '../src/data/artigos'
@@ -47,9 +47,10 @@ describe('trilhas juntas', () => {
 })
 
 describe('APK', () => {
-  it('é o mesmo que a página de download anuncia', () => {
+  it('não oferece nem mantém o APK do aplicativo anterior', () => {
     const gradle = readFileSync('android/app/build.gradle', 'utf8')
-    expect(statSync(`public/${APK.arquivo}`).size).toBe(APK.bytes)
-    expect(gradle).toContain(`versionName '${APK.versao}'`)
+    expect(APK.disponivel).toBe(false)
+    expect(existsSync('public/baixar/trilha-juizados.apk')).toBe(false)
+    expect(gradle).toContain("applicationId 'io.github.hamadsales.cursoinfo'")
   })
 })
