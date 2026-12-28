@@ -21,12 +21,14 @@ self.addEventListener('fetch', (e) => {
   if (new URL(request.url).pathname.includes('/baixar/')) return
   // Página: rede primeiro, para receber atualizações. Sem rede, com erro ou se a rede demorar, a cópia guardada;
   // nesse caso a versão nova entra na próxima abertura.
-  const guardada = () => caches.match('./', { ignoreSearch: true, ignoreVary: true })
+  // Consulte exclusivamente o cache desta versão do Curso Info.
+  const cacheProprio = () => caches.open(CACHE)
+  const guardada = () => cacheProprio().then((c) => c.match(new URL('./', self.registration.scope), { ignoreSearch: true, ignoreVary: true }))
   if (request.mode === 'navigate') {
     const rede = fetch(request).then(async (r) => (r.ok || r.type === 'opaqueredirect' ? r : (await guardada()) ?? r), async (erro) => { const c = await guardada(); if (c) return c; throw erro })
     const pressa = new Promise((ok) => setTimeout(ok, ESPERA)).then(guardada).then((c) => c ?? rede)
     e.respondWith(Promise.race([rede, pressa]))
   }
   // Os arquivos têm o hash no nome: a cópia vale qualquer que seja o cabeçalho Vary do servidor.
-  else e.respondWith(caches.match(request, { ignoreVary: true }).then((r) => r ?? fetch(request)))
+  else e.respondWith(cacheProprio().then((c) => c.match(request, { ignoreVary: true })).then((r) => r ?? fetch(request)))
 })

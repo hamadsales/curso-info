@@ -18,6 +18,7 @@ function serviceWorker(): Plugin {
       for (const [nome, a] of Object.entries(pacote)) h.update(nome).update(a.type === 'chunk' ? a.code : a.source)
       for (const p of publicos) h.update(p).update(readFileSync(join('public', p)))
       const modelo = readFileSync('src/sw.modelo.js', 'utf8')
+      h.update(modelo)
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: modelo.replace('__VERSAO__', h.digest('hex').slice(0, 12)).replace('__ARQUIVOS__', JSON.stringify(arquivos)) })
     },
   }
