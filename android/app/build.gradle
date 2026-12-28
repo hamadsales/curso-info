@@ -39,8 +39,8 @@ android {
 def icones = layout.buildDirectory.dir('generated/icones')
 tasks.register('copiarIcones', Copy) {
     from('../../public/icones') { include 'icone-192.png'; into 'mipmap-xxxhdpi'; rename { 'icone.png' } }
-    from('../../public/icones') { include 'mascara-512.png'; into 'drawable-nodpi'; rename { 'icone_frente.png' } }
-    from('../../public/icones') { include 'icone-512.png'; into 'drawable-xxhdpi'; rename { 'abertura.png' } }
+    from('../../public/icones') { include 'icone-192.png'; into 'drawable-nodpi'; rename { 'icone_frente.png' } }
+    from('../../public/icones') { include 'icone-192.png'; into 'drawable-xxhdpi'; rename { 'abertura.png' } }
     into icones
 }
 android.sourceSets.main.res.srcDir icones
