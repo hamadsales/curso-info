@@ -18,10 +18,10 @@ android {
     }
     signingConfigs {
         if (assinatura) publicacao {
-            storeFile file(assinatura.arquivo)
+            storeFile file(assinatura.getProperty('arquivo', "${System.getProperty('user.home')}/.android/curso-info-assinatura.jks"))
             storePassword assinatura.senha
             keyAlias assinatura.apelido
-            keyPassword assinatura.senha
+            keyPassword assinatura.getProperty('chavesenha', assinatura.getProperty('senha'))
         }
     }
     buildTypes {
