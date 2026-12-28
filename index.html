@@ -34,7 +34,8 @@
     painel.append(h,p,btn); el.replaceChildren(painel);
   };
   window.addEventListener('error', (e) => {
-    if (e.message || e.target instanceof HTMLScriptElement) mostrarFalha('Não foi possível iniciar o Curso Info', e.message || 'Um arquivo JavaScript não foi carregado.');
+    if (e.target instanceof HTMLScriptElement) mostrarFalha('Não foi possível iniciar o Curso Info', 'Falha ao carregar o arquivo JavaScript: ' + e.target.src);
+    else if (e.message) mostrarFalha('Não foi possível iniciar o Curso Info', e.message);
   }, true);
   window.addEventListener('unhandledrejection', (e) => {
     const motivo = e.reason instanceof Error ? e.reason.message : String(e.reason || '');

@@ -24,4 +24,4 @@ function serviceWorker(): Plugin {
 }
 
 // base relativa: funciona na raiz de um domínio ou em uma subpasta.
-export default defineConfig({ base: './', plugins: [react(), serviceWorker()] })
+export default defineConfig({ base: '/curso-info/', plugins: [react(), serviceWorker()] })
